@@ -1,7 +1,6 @@
-"""Grilled cheese, one line, no vague slogans.
+"""Perfect grilled cheese, written as one recipe line.
 
-Mayo on the outside browns slower than butter, so the cheese
-gets time to melt before the crust races ahead of it.
+Cold pan, low heat, mayo outside: the crust waits for the melt.
 """
 
 import os
@@ -15,21 +14,21 @@ LINE = (
 LIMIT = 200
 
 
-def validate(candidate):
-    """One line only, no padding, inside the bounty limit."""
-    if candidate.strip() != candidate or "\n" in candidate:
-        raise ValueError("line must be single and unpadded")
-    if not candidate or len(candidate) > LIMIT:
-        raise ValueError("line outside the allowed length")
-    return candidate
+def check(text):
+    if "\n" in text or text.strip() != text:
+        raise ValueError("single unpadded line")
+    if not text or len(text) > LIMIT:
+        raise ValueError("outside the length limit")
+    return text
 
 
-def main():
-    sentence = validate(LINE)
+def main() -> None:
+    # Validate before writing so a bad line never reaches the judge.
+    line = check(LINE)
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as handle:
-        handle.write(sentence + "\n")
-    print("grilled cheese:", len(sentence), "characters written")
+        handle.write(line + "\n")
+    print("grilled cheese entry:", len(line), "chars")
 
 
 if __name__ == "__main__":
